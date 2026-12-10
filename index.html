@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo · Intercambio y Comunidad</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#intercambia" class="brand" id="brand-link">Conecta Empleo</a>
+      <nav class="main-nav" aria-label="Segmentos principales">
+        <button type="button" class="nav-tab is-active" data-screen="intercambia" aria-current="page">
+          INTERCAMBIA
+        </button>
+        <button type="button" class="nav-tab" data-screen="busca-para-ti">
+          BUSCA PARA TI
+        </button>
+        <button type="button" class="nav-tab" data-screen="busca-para-mas">
+          BUSCA PARA MÁS
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- ==================== PANTALLA 1: INTERCAMBIA ==================== -->
+    <section id="screen-intercambia" class="screen is-active" aria-labelledby="title-intercambia">
+      <h1 id="title-intercambia" class="page-title">CAMBIA OBJETOS</h1>
+
+      <p id="feedback-intercambia" class="action-feedback" role="status" aria-live="polite" hidden></p>
+
+      <div class="content-grid">
+        <article class="card card-main" aria-label="Características y seguimiento del objeto">
+          <div class="split-card-body">
+            <!-- Columna izquierda: Características + Imagen -->
+            <div class="split-col">
+              <h2 class="section-heading">Características generales de objetos</h2>
+
+              <div class="features-with-preview">
+                <div class="features-groups">
+                  <fieldset class="feature-group">
+                    <legend class="feature-legend">Tipo:</legend>
+                    <label class="check-item">
+                      <input type="checkbox" name="tipo" value="Mueble" checked>
+                      <span>Mueble</span>
+                    </label>
+                    <label class="check-item">
+                      <input type="checkbox" name="tipo" value="Ropa">
+                      <span>Ropa</span>
+                    </label>
+                    <label class="check-item">
+                      <input type="checkbox" name="tipo" value="Juguete">
+                      <span>Juguete</span>
+                    </label>
+                  </fieldset>
+
+                  <fieldset class="feature-group">
+                    <legend class="feature-legend">Material:</legend>
+                    <label class="check-item">
+                      <input type="checkbox" name="material" value="Plástico">
+                      <span>Plástico</span>
+                    </label>
+                    <label class="check-item">
+                      <input type="checkbox" name="material" value="Madera" checked>
+                      <span>Madera</span>
+                    </label>
+                    <label class="check-item">
+                      <input type="checkbox" name="material" value="Metal">
+                      <span>Metal</span>
+                    </label>
+                  </fieldset>
+
+                  <fieldset class="feature-group">
+                    <legend class="feature-legend">Estado:</legend>
+                    <label class="check-item">
+                      <input type="checkbox" name="estado" value="Nuevo" checked>
+                      <span>Nuevo</span>
+                    </label>
+                    <label class="check-item">
+                      <input type="checkbox" name="estado" value="Usado">
+                      <span>Usado</span>
+                    </label>
+                    <label class="check-item">
+                      <input type="checkbox" name="estado" value="Viejo">
+                      <span>Viejo</span>
+                    </label>
+                  </fieldset>
+                </div>
+
+                <div class="object-preview-box" aria-live="polite">
+                  <div id="preview-svg-p1" class="preview-illustration"></div>
+                  <span id="preview-caption-p1" class="preview-caption">Mueble · Madera · Nuevo</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Línea vertical divisoria -->
+            <div class="vertical-divider" aria-hidden="true"></div>
+
+            <!-- Columna derecha: Estado y seguimiento + Definir hora -->
+            <div class="split-col tracking-col">
+              <div>
+                <h2 class="section-heading">ESTADO Y SEGUIMIENTO:</h2>
+
+                <ol class="timeline-grid" id="timeline-steps" aria-label="Progreso del intercambio">
+                  <li class="timeline-step is-active" data-step="0">
+                    <span class="step-dot" aria-hidden="true"></span>
+                    <span class="step-label">1. Definición</span>
+                  </li>
+                  <li class="timeline-step" data-step="1">
+                    <span class="step-dot" aria-hidden="true"></span>
+                    <span class="step-label">2. Proceso</span>
+                  </li>
+                  <li class="timeline-step" data-step="2">
+                    <span class="step-dot" aria-hidden="true"></span>
+                    <span class="step-label">3. Regateo</span>
+                  </li>
+                  <li class="timeline-step" data-step="3">
+                    <span class="step-dot" aria-hidden="true"></span>
+                    <span class="step-label">4. Confirmación</span>
+                  </li>
+                </ol>
+
+                <button type="button" id="btn-actualizar-estado" class="btn btn-primary btn-block">
+                  ACTUALIZAR
+                </button>
+              </div>
+
+              <div class="hour-box">
+                <label for="input-hora-militar" class="section-heading block-label">DEFINIR HORA:</label>
+                <div class="hour-stepper">
+                  <button type="button" id="btn-hora-menos" class="stepper-btn" aria-label="Disminuir una hora">−</button>
+                  <input
+                    type="number"
+                    id="input-hora-militar"
+                    class="hour-input"
+                    min="0"
+                    max="24"
+                    value="14"
+                    aria-describedby="hora-ayuda"
+                  >
+                  <button type="button" id="btn-hora-mas" class="stepper-btn" aria-label="Aumentar una hora">+</button>
+                  <span id="hora-ayuda" class="hour-hint">Hora militar (0 - 24 h)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Panel IA Pantalla 1 -->
+        <aside class="card card-ai" aria-labelledby="ia-titulo-1">
+          <div class="card-body">
+            <p class="eyebrow-green">Simulación de IA</p>
+            <h2 id="ia-titulo-1" class="card-heading">Sugerencia por IA de CARACTERÍSTICAS:</h2>
+
+            <ul class="ai-check-list">
+              <li><span class="check-mark" aria-hidden="true">✓</span> Mueble</li>
+              <li><span class="check-mark" aria-hidden="true">✓</span> Madera</li>
+              <li><span class="check-mark" aria-hidden="true">✓</span> Nuevo</li>
+            </ul>
+
+            <div id="ia-detalle-p1" class="disclosure-box" hidden>
+              <p class="disclosure-text">
+                Sugerencia aplicada al formulario. Los muebles de madera en estado nuevo tienen mayor tasa de intercambio rápido.
+              </p>
+              <button type="button" id="btn-ocultar-ia-p1" class="btn btn-secondary btn-sm">
+                Ocultar aviso
+              </button>
+            </div>
+          </div>
+
+          <div class="card-actions-bottom">
+            <button type="button" id="btn-mostrar-ia-p1" class="btn btn-primary btn-block" aria-expanded="false" aria-controls="ia-detalle-p1">
+              MOSTRAR
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 2: BUSCA PARA TI ==================== -->
+    <section id="screen-busca-para-ti" class="screen" aria-labelledby="title-busca-para-ti" hidden>
+      <h1 id="title-busca-para-ti" class="page-title">ENCUENTRA OBJETOS</h1>
+
+      <p id="feedback-busca-para-ti" class="action-feedback" role="status" aria-live="polite" hidden></p>
+
+      <div class="content-grid">
+        <article class="card card-main" aria-labelledby="objeto-detalle-titulo">
+          <div class="card-body">
+            <div class="select-row-p2">
+              <label for="select-objeto-p2" class="section-heading">Seleccionar objeto:</label>
+              <select id="select-objeto-p2" class="control-select select-wide">
+                <option value="mesa" selected>Mesa</option>
+                <option value="silla">Silla de madera</option>
+                <option value="estante">Estante organizador</option>
+                <option value="bicicleta">Bicicleta urbana</option>
+              </select>
+            </div>
+
+            <div class="object-detail-layout">
+              <div class="object-specs-col">
+                <h2 id="objeto-detalle-titulo" class="card-heading">Descripción de "Mesa":</h2>
+                <ul class="specs-list" id="lista-especificaciones-p2">
+                  <li>50 x 50 cm</li>
+                  <li>Grosor: 5 cm</li>
+                  <li>Alto: 30 cm</li>
+                  <li>Peso: 5 kg</li>
+                </ul>
+              </div>
+
+              <div class="object-status-col">
+                <span id="badge-disponibilidad-p2" class="badge-available">
+                  DISPONIBLE <span aria-hidden="true">✓</span>
+                </span>
+                <div id="preview-svg-p2" class="preview-illustration preview-lg"></div>
+              </div>
+            </div>
+
+            <div id="panel-similares-p2" class="disclosure-box" hidden>
+              <h3 class="disclosure-title">Objetos similares disponibles</h3>
+              <div id="lista-similares-p2" class="similares-grid"></div>
+              <div class="disclosure-actions">
+                <button type="button" id="btn-cerrar-similares" class="btn btn-secondary btn-sm">
+                  Cerrar similares
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-actions-bottom">
+            <button type="button" id="btn-ver-similares" class="btn btn-primary btn-block" aria-expanded="false" aria-controls="panel-similares-p2">
+              VER SIMILARES
+            </button>
+          </div>
+        </article>
+
+        <!-- Panel IA Pantalla 2 -->
+        <aside class="card card-ai" aria-labelledby="ia-titulo-2">
+          <div class="card-body">
+            <p class="eyebrow-green">Simulación de IA</p>
+            <h2 id="ia-titulo-2" class="card-heading">¡Hola! Leer descripción completa del objeto...</h2>
+
+            <div id="panel-lectura-ia" class="disclosure-box" hidden>
+              <p class="disclosure-label">Lectura de voz simulada en curso:</p>
+              <div class="audio-bar" aria-hidden="true">
+                <div id="audio-bar-fill" class="audio-bar-fill"></div>
+              </div>
+              <p id="texto-lectura-ia" class="disclosure-text"></p>
+              <button type="button" id="btn-detener-lectura" class="btn btn-secondary btn-sm">
+                Detener lectura
+              </button>
+            </div>
+          </div>
+
+          <div class="card-actions-bottom">
+            <button type="button" id="btn-reproducir-ia" class="btn btn-primary btn-lg btn-block" aria-expanded="false" aria-controls="panel-lectura-ia">
+              ▶ REPRODUCIR DESCRIPCIÓN
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 3: BUSCA PARA MÁS ==================== -->
+    <section id="screen-busca-para-mas" class="screen" aria-labelledby="title-busca-para-mas" hidden>
+      <h1 id="title-busca-para-mas" class="page-title">ENCUENTRA PARA MÁS</h1>
+
+      <p id="feedback-busca-para-mas" class="action-feedback" role="status" aria-live="polite" hidden></p>
+
+      <div class="content-grid">
+        <article class="card card-main" aria-label="Registro y filtro de cantidades de objetos">
+          <div class="split-card-body">
+            <!-- Columna izquierda: Registro de cantidades -->
+            <div class="split-col">
+              <h2 class="section-heading">Registro de cantidades de objetos</h2>
+              <ul id="lista-cantidades-p3" class="inventory-list"></ul>
+            </div>
+
+            <!-- Línea vertical divisoria -->
+            <div class="vertical-divider" aria-hidden="true"></div>
+
+            <!-- Columna derecha: Filtro de objetos + Confirmar -->
+            <div class="split-col tracking-col">
+              <div>
+                <label for="select-filtro-p3" class="section-heading block-label">Filtro de objetos:</label>
+                <select id="select-filtro-p3" class="control-select select-wide">
+                  <option value="Ropa" selected>Ropa</option>
+                  <option value="Juguetes">Juguetes</option>
+                  <option value="Accesorios">Accesorios</option>
+                </select>
+
+                <div class="filter-checks-box" aria-label="Filtros acumulados">
+                  <label class="check-item">
+                    <input type="checkbox" class="filtro-cat-check" value="Ropa" checked>
+                    <span>Ropa</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" class="filtro-cat-check" value="Juguetes">
+                    <span>Juguetes</span>
+                  </label>
+                  <label class="check-item">
+                    <input type="checkbox" class="filtro-cat-check" value="Accesorios">
+                    <span>Accesorios</span>
+                  </label>
+                </div>
+
+                <div id="chips-filtros-activos" class="active-filter-chips"></div>
+              </div>
+
+              <div class="card-actions-bottom">
+                <button type="button" id="btn-confirmar-filtros" class="btn btn-primary btn-block">
+                  CONFIRMAR
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Panel IA Pantalla 3 -->
+        <aside class="card card-ai" aria-labelledby="ia-titulo-3">
+          <div class="card-body">
+            <p class="eyebrow-green">Simulación de IA</p>
+            <h2 id="ia-titulo-3" class="card-heading">Registrar cantidades automáticamente</h2>
+
+            <label for="input-ia-cantidades" class="disclosure-label">Brindar valores y tipo:</label>
+            <textarea
+              id="input-ia-cantidades"
+              class="text-area-ia"
+              rows="3"
+              placeholder="Ej. x15 gorras · Ropa (INTERCAMBIO)"
+            ></textarea>
+
+            <div id="ia-resultado-p3" class="disclosure-box" hidden>
+              <p id="ia-resultado-texto-p3" class="disclosure-text"></p>
+              <button type="button" id="btn-deshacer-ia-p3" class="btn btn-secondary btn-sm">
+                Deshacer registro IA
+              </button>
+            </div>
+          </div>
+
+          <div class="card-actions-bottom">
+            <button type="button" id="btn-comenzar-ia-p3" class="btn btn-primary btn-block">
+              COMENZAR
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
